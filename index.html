@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Office 365 Backup Software: Practical Guide to Protecting Microsoft 365 Data</title>
-<meta name="description" content="A practical guide to Office 365 backup: which workloads to cover, how to set up and monitor jobs, how to test recovery, and where Shefware tools fit.">
+<title>Microsoft 365 Backup Software: Features & Recovery</title>
+<meta name="description" content="Learn how Microsoft 365 backup software protects Exchange, SharePoint, OneDrive and Teams data, plus how to plan, schedule and test recovery.">
 <!-- Self-referencing canonical: replace with the final live URL of THIS page -->
-<link rel="canonical" href="https://shefware-tech.github.io/office-365-backup-software/">
+<link rel="canonical" href="https://shefware-tech.github.io/microsoft-365-backup-software/">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="./favicon.ico" sizes="any">
 
-<meta property="og:title" content="Office 365 Backup Software: Practical Guide to Protecting Microsoft 365 Data">
-<meta property="og:description" content="Workloads, schedules, monitoring and recovery testing for Microsoft 365 backup, with notes on where Shefware tools fit.">
+<meta property="og:title" content="Microsoft 365 Backup Software: Features & Recovery">
+<meta property="og:description" content="Plan, schedule, monitor and test Microsoft 365 backup and recovery, with notes on where Shefware tools fit.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://shefware-tech.github.io/office-365-backup-software/Office%20365%20Backup%20Software.png">
-<meta property="og:image:alt" content="Office 365 backup software guide for protecting Microsoft 365 data">
+<meta property="og:image" content="https://raw.githubusercontent.com/Shefware-tech/office-365-backup-software/aa528f2fab805115fd85b7b8b968eb3ae30d7942/Office%20365%20Backup%20Software.png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Microsoft 365 backup software guide for protecting and recovering business data">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="https://shefware-tech.github.io/office-365-backup-software/">
+<meta property="og:url" content="https://shefware-tech.github.io/microsoft-365-backup-software/">
 
 <script type="application/ld+json">
 {
@@ -24,10 +26,10 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Office 365 Backup Software: Practical Guide to Protecting Microsoft 365 Data",
-      "image": "https://shefware-tech.github.io/office-365-backup-software/Office%20365%20Backup%20Software.png",
-      "description": "How to run a Microsoft 365 backup: workloads, jobs, schedules, monitoring and recovery testing.",
-      "mainEntityOfPage": "https://shefware-tech.github.io/office-365-backup-software/",
+      "headline": "Microsoft 365 Backup Software: Features, Benefits & Recovery Solutions",
+      "image": "https://raw.githubusercontent.com/Shefware-tech/office-365-backup-software/aa528f2fab805115fd85b7b8b968eb3ae30d7942/Office%20365%20Backup%20Software.png",
+      "description": "How to plan a Microsoft 365 backup project: workloads, schedules, storage, monitoring and recovery testing.",
+      "mainEntityOfPage": "https://shefware-tech.github.io/microsoft-365-backup-software/",
       "author": { "@type": "Organization", "name": "Shefware", "url": "https://www.shefware.com/" },
       "publisher": { "@type": "Organization", "name": "Shefware", "url": "https://www.shefware.com/" }
     },
@@ -42,16 +44,16 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Does Microsoft 365 include built-in backup?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not in the sense most people mean. Recycle bins, recoverable items, retention policies and holds protect against many accidents within set time limits, but they are not an independent copy stored outside your tenant." } },
-        { "@type": "Question", "name": "How do I back up Exchange Online, SharePoint Online and OneDrive?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Identify which data lives in each workload, then use software that supports it. Confirm supported data types, trial on a few accounts, and send output to storage separate from your tenant." } },
-        { "@type": "Question", "name": "Can I restore a single deleted email or file?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Often yes, depending on the tool, data type and backup format. Check Recoverable Items or the recycle bin first for recent deletions; for older items, a PST backup lets you open the file and retrieve a specific message." } },
-        { "@type": "Question", "name": "How often should I schedule Microsoft 365 backups?",
-          "acceptedAnswer": { "@type": "Answer", "text": "There is no universal answer. Base it on how much recent work you could afford to lose, how fast the data changes and how long a job takes, then adjust." } },
-        { "@type": "Question", "name": "What compliance considerations affect Microsoft 365 backups?",
-          "acceptedAnswer": { "@type": "Answer", "text": "They vary by industry, location and contract: retention periods, legal holds, privacy rules, access controls and backup lifetime. Speak with legal counsel or your compliance officer before settling on retention periods." } }
+        { "@type": "Question", "name": "Does Microsoft 365 include built-in backup and how long does it retain data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Microsoft 365 includes recycle bins, Recoverable Items, versioning and retention policies, but these are time-limited recovery features rather than an independent backup copy. Deleted mailbox items are typically held for 14 days by default (extendable to 30), and SharePoint and OneDrive recycle bins generally keep deleted files for about 93 days. Microsoft also offers a separate backup service, so check its current documentation." } },
+        { "@type": "Question", "name": "How do I restore deleted emails or files in Microsoft 365?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For recent deletions, check Deleted Items and Recoverable Items in Outlook, or the recycle bin in SharePoint and OneDrive. Once those windows close, restoring depends on having an independent backup, such as a PST export you can open in Outlook." } },
+        { "@type": "Question", "name": "Can I schedule automated backups for SharePoint Online and OneDrive for Business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the backup software supports scheduling for those workloads. Confirm supported data types in the product documentation and trial a few sites or accounts first." } },
+        { "@type": "Question", "name": "What are the licensing and cost options for Microsoft 365 backup software?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pricing and licensing vary by vendor and product, often based on users, mailboxes or edition. Compare the current terms on each vendor's pricing page and test with a trial before buying." } },
+        { "@type": "Question", "name": "Is it possible to back up Microsoft Teams chats and channels?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a tool that supports Teams. Teams data sits across Exchange, SharePoint and OneDrive, so confirm what a product covers before relying on it." } }
       ]
     }
   ]
@@ -111,7 +113,7 @@ html,body{overflow-x:hidden}
 <div class="container">
 <div class="tags"><span class="tag">Microsoft 365</span><span class="tag tag-green">Backup &amp; Recovery</span></div>
 
-<h1>Office 365 Backup Software: How to Secure Your Microsoft 365 Data</h1>
+<h1>Microsoft 365 Backup Software: Features, Benefits &amp; Recovery Solutions</h1>
 <div class="meta">
 <span>🏢 <strong>Publisher:</strong> Shefware</span>
 <span>📍 <strong>Headquarters:</strong> Everett, Washington</span>
@@ -122,125 +124,93 @@ html,body{overflow-x:hidden}
 
 <div class="box">
 <h4>⚡ Overview (Quick Facts)</h4>
-<p><strong>Shefware</strong> is a software company based in Everett, WA, that builds tools for data backup, migration, conversion and recovery. This guide explains how to run a Microsoft 365 backup: which workloads to cover (Exchange Online, SharePoint, OneDrive and Teams), how to set up and monitor jobs, and how to test recovery. The main point: native retention is a time-limited safety net, not an independent copy, so keep a separate backup in storage you control.</p>
+<p><strong>Shefware</strong> is a software company based in Everett, WA, that builds tools for data backup, migration, conversion and recovery. This guide explains how to plan a Microsoft 365 backup project: workloads, schedules, monitoring and recovery testing. The main point: built-in retention is a time-limited safety net, not an independent copy.</p>
 </div>
 
 <figure style="margin:24px auto 28px;max-width:680px;border:1px solid #d0d7de;border-radius:10px;overflow:hidden">
-<img src="./Office%20365%20Backup%20Software.png" alt="Office 365 backup software guide for protecting Microsoft 365 data" width="680" style="width:100%;height:auto;display:block">
-<figcaption style="font-size:13.5px;color:#57606a;text-align:center;padding:12px 16px;background:#f6f8fa;border-top:1px solid #d0d7de">Protecting Microsoft 365 mailboxes, SharePoint, OneDrive and Teams with a separate backup copy.</figcaption>
+<img src="https://raw.githubusercontent.com/Shefware-tech/office-365-backup-software/aa528f2fab805115fd85b7b8b968eb3ae30d7942/Office%20365%20Backup%20Software.png" alt="Microsoft 365 backup software guide for protecting and recovering business data" width="1536" height="1024" fetchpriority="high" decoding="async" style="width:100%;max-width:100%;height:auto;display:block">
+<figcaption style="font-size:13.5px;color:#57606a;text-align:center;padding:12px 16px;background:#f6f8fa;border-top:1px solid #d0d7de">Protecting Exchange Online, SharePoint, OneDrive and Teams data with a separate backup copy.</figcaption>
 </figure>
 
-<p>A finance manager leaves on a Friday. By the following Wednesday IT has removed her licence, and the contracts, approvals and quarter-end emails she kept in her mailbox become a problem nobody planned for. This is the situation Office 365 backup software is built for. It creates a separate, independent copy of your Microsoft 365 data, stored somewhere you control, so a deletion, a retention-policy change, a ransomware incident or an offboarding mistake does not take your only copy with it.</p>
-<p>This guide is about how to run a backup: which workloads to cover, how to set up jobs, how to watch them and how to prove you can recover. Tools such as <a href="https://www.shefware.com/products/office-365-backup">Shefware Office 365 Backup</a> cover the mailbox side, and a complete plan usually combines more than one tool.</p>
+<p>Microsoft 365 backup software creates a separate, restorable copy of your Microsoft 365 data, such as mailboxes, SharePoint sites, OneDrive files and Teams content, in storage you control. Businesses use it to recover items that were deleted, overwritten or lost after a retention window closed, and to keep working after an offboarding mistake or security incident.</p>
+<p>A finance manager leaves on Friday, her licence is removed the following week, and a year of contracts and approvals goes with it. This guide shows how to avoid that outcome by treating backup as a small, repeatable project. A <a href="https://www.shefware.com/products/office-365-backup">Microsoft 365 backup solution</a> is one part of it.</p>
 
-<h2>Why a Separate Microsoft 365 Backup Strategy Matters</h2>
-<p>Microsoft runs the service and protects the infrastructure. What happens to the content inside your tenant is largely your responsibility. Five situations come up again and again:</p>
+<h2>Why Microsoft 365 Data Needs Its Own Backup</h2>
+<p>Content inside your tenant is largely your responsibility. Common risks include:</p>
 <ul>
-<li><strong>Accidental deletion.</strong> Someone clears a folder or empties a recycle bin, and most users notice weeks later.</li>
-<li><strong>Employee departures.</strong> When an account is removed, mailbox and OneDrive content go with it after a limited window.</li>
-<li><strong>Ransomware and security incidents.</strong> Synced files can be encrypted or deleted from inside the tenant. A copy stored outside it is unaffected.</li>
-<li><strong>Retention settings that change.</strong> Policies get edited and licences lapse, so data you assumed was retained may not be.</li>
-<li><strong>Business continuity.</strong> When a department needs last year’s files by tomorrow, you want a copy you can open without waiting on anyone.</li>
+<li><strong>Accidental deletion</strong> that nobody notices until the recovery window has closed.</li>
+<li><strong>Employee departures</strong>, when removed accounts take mailbox and OneDrive content with them.</li>
+<li><strong>Ransomware and security incidents</strong> that encrypt or delete synced files. A separate copy lowers the risk, though no backup guarantees recovery.</li>
+<li><strong>Changed retention settings</strong> that quietly shorten what is kept.</li>
 </ul>
 
-<h3>Retention is not the same as backup</h3>
-<p>Microsoft 365 includes recycle bins, Recoverable Items and retention and hold policies, and a good strategy uses them. But they are time-limited. Deleted mailbox items are held for 14 days by default (administrators can extend this to 30), and SharePoint and OneDrive recycle bins keep deleted files for roughly 93 days. A separate backup is what you fall back on once those windows close.</p>
+<h3>Backup, retention, archiving, sync and migration are different things</h3>
+<p><strong>Backup</strong> is an independent copy for restoring. <strong>Retention</strong> keeps data in place for a set period. <strong>Archiving</strong> moves older data into long-term storage. <strong>Synchronisation</strong> mirrors changes, including deletions. <strong>Migration</strong> moves data to a new destination.</p>
 
-<h2>How to Build a Practical Backup Workflow</h2>
-<p>The process matters more than the tool. An administrator can follow this sequence with any software.</p>
+<h2>Building a Microsoft 365 Backup Project</h2>
+<p>Backup frequency, retention, storage and recovery targets depend on your organisation. This sequence works with most tools.</p>
 <ol>
-<li><strong>Identify the workloads.</strong> Most organisations have four: Exchange Online, SharePoint, OneDrive and Teams. Teams is easy to overlook because its data sits in the other three: chats in hidden mailbox folders, channel files in SharePoint, one-to-one files in OneDrive.</li>
-<li><strong>Decide what needs protection.</strong> Rank mailboxes and sites by consequence of loss. Finance, legal, executive and project data usually come first.</li>
-<li><strong>Choose software per workload.</strong> One tool rarely covers everything equally well. Complementary tools are a normal outcome, so check each product’s documentation for the data types it handles.</li>
-<li><strong>Configure selective or bulk jobs.</strong> Bulk suits departments or offboarding batches; selective suits sensitive mailboxes and keeps storage down. Date and item-type filters help.</li>
-<li><strong>Set schedules by business need.</strong> Ask how much recent work you could afford to redo. A busy orders mailbox differs from a contracts library updated monthly.</li>
-<li><strong>Pick storage you control.</strong> Keep it separate from the machines and accounts it protects, restrict access and plan for growth. PST exports get large quickly.</li>
-<li><strong>Monitor reports and failures.</strong> A backup that fails silently is worse than none. Review status regularly and re-run what did not complete.</li>
-<li><strong>Test recovery.</strong> Retrieve something specific from a mailbox, a library and a Teams conversation. Time it, note what was missing, and repeat after major changes.</li>
+<li><strong>Identify critical workloads.</strong> List where business data lives: Exchange Online, OneDrive, SharePoint and Teams.</li>
+<li><strong>Prioritise by consequence of loss.</strong> Finance, legal, executive and project data usually come first.</li>
+<li><strong>Select an approach and destination.</strong> Choose a tool per workload and a destination separate from the accounts it protects.</li>
+<li><strong>Configure selective backup.</strong> Where supported, limit jobs by user, folder, item type or date range to control storage.</li>
+<li><strong>Set a schedule.</strong> Ask how much recent work you could afford to redo. A busy orders mailbox needs more frequent runs than a contracts library edited monthly.</li>
+<li><strong>Keep independent copies and control access.</strong> Restrict who can read or delete backups, because they contain sensitive data.</li>
+<li><strong>Monitor and keep records.</strong> Review job status, skipped items and failures. A backup that fails silently is worse than none.</li>
+<li><strong>Test and document recovery.</strong> Restore real items, time the process and write the steps down.</li>
 </ol>
 
 <div class="callout">
-<p><strong>In practice:</strong> a 60-person accounting firm with one IT administrator lists the data that would hurt most to lose, runs mailbox jobs overnight, backs up the document site on a longer cycle, saves to a network share outside the production domain, and restores one item every month. None of it is complicated. It is just written down and repeated.</p>
+<p><strong>In practice:</strong> a 60-person accounting firm lists its most sensitive mailboxes, runs jobs overnight, saves to a network share outside the production domain, and restores one item every month.</p>
 </div>
 
 <h2>Protecting Each Microsoft 365 Workload</h2>
 
 <div class="card">
 <h3>Exchange Online mailboxes</h3>
-<p>A solid mailbox backup captures emails, attachments, contacts, calendars and folder structure. According to its product page, Shefware’s mailbox tool saves primary, shared and archive mailbox data to a local or network drive, supports batch mode, and filters by date range, folder and item type. Jobs can run immediately or on a schedule, and output can be exported as PST, EML, MSG, PDF, CSV or MBOX. PST opens directly in Outlook, which makes pulling out a single message straightforward.</p>
-<p>If your mail data is stuck in an Outlook OST file rather than a live mailbox, a conversion tool such as <a href="https://www.shefware.com/products/ost-to-pst-converter">Shefware OST to PST Converter</a> can turn it into a PST you can open. That is conversion, not backup, so treat it as a recovery helper alongside your backup jobs.</p>
+<p>Mailbox protection should capture emails, attachments, contacts, calendars and folder structure. <a href="https://www.shefware.com/products/exchange-online-backup">Exchange Online backup</a> is usually the first priority because email holds approvals and customer history. If some staff use separate accounts, an <a href="https://www.shefware.com/products/imap-backup">IMAP email backup</a> tool covers mixed environments.</p>
 </div>
 
 <div class="card">
-<h3>SharePoint Online</h3>
-<p>SharePoint holds contracts, policies and project files. Good backup reaches sites, libraries, folders and documents and lets you choose what to include. <a href="https://www.shefware.com/products/sharepoint-backup">Shefware SharePoint Backup</a> is described as supporting selective backup, multiple sites per job, incremental backup of new or changed content, scheduling, and local or NAS storage. Incremental runs matter for large libraries because they avoid recopying everything each cycle.</p>
-</div>
-
-<div class="card">
-<h3>OneDrive</h3>
-<p>OneDrive often holds drafts, spreadsheets and reports that never reached a shared site. When an employee leaves or a device is compromised, that content can disappear with the account. Decide whose files are in scope and include them in the same recovery plan. Check each product’s documentation before assuming support, since Shefware’s Office 365 Backup page and its separate OneDrive tool are described differently.</p>
+<h3>SharePoint Online and OneDrive</h3>
+<p>SharePoint holds contracts, policies and project files, while OneDrive often holds drafts and reports that never reached a shared site. Good <a href="https://www.shefware.com/products/sharepoint-backup">SharePoint Online backup</a> lets you select sites and libraries. Check each product's documentation for what it covers.</p>
 </div>
 
 <div class="card">
 <h3>Microsoft Teams</h3>
-<p>Teams data is scattered across Exchange, SharePoint and OneDrive, and chats, channel posts and shared files often carry decisions that never reached email. <a href="https://www.shefware.com/products/teams-backup">Shefware Microsoft Teams Backup</a> is a dedicated, complementary product. Its page describes backup of public and private teams, channels, one-to-one and group chats, messages, posts, files and attachments, for everything or selected teams, channels or chats, saved to local or network storage.</p>
+<p>Teams data is spread across other workloads: chats largely sit in Exchange, channel files in SharePoint and private files in OneDrive. Confirm that your chosen product explicitly supports Teams content before assuming it is protected.</p>
 </div>
 
-<h2>Native Retention vs Third-Party Backup Software</h2>
-<p>Retention keeps data in place for a defined period. A backup keeps a separate copy you manage yourself. Strong environments use both.</p>
+<h2>Microsoft 365 Built-in Recovery Features vs. Dedicated Third-Party Backup Software</h2>
+<p>Built-in features should stay on; they serve a different purpose.</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Area</th><th>Native Microsoft 365 retention</th><th>Third-party backup software</th></tr></thead>
+<thead><tr><th>Area</th><th>Built-in recovery features</th><th>Dedicated backup software</th></tr></thead>
 <tbody>
-<tr><td><strong>Recovery flexibility</strong></td><td>Recycle bins and recoverable items work within fixed time windows</td><td>Depends on the tool and format; can reach back further if copies are kept</td></tr>
-<tr><td><strong>Independent copy</strong></td><td>Data stays inside the same tenant</td><td>A separate copy exists outside the tenant</td></tr>
-<tr><td><strong>Scheduling</strong></td><td>Governed by retention and policy settings</td><td>Jobs run on schedules you define</td></tr>
-<tr><td><strong>Selective recovery</strong></td><td>Item-level possible, limited by retention windows</td><td>Depends on product, data type and format</td></tr>
-<tr><td><strong>Storage control</strong></td><td>Microsoft-managed</td><td>You choose the local or network destination</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Undo recent deletions; apply retention, hold and versioning rules</td><td>Maintain a separate, restorable copy of data</td></tr>
+<tr><td><strong>Retention and recovery</strong></td><td>Recycle bins and recoverable items work within fixed windows</td><td>Depends on how long you keep copies</td></tr>
+<tr><td><strong>Independent copies</strong></td><td>Data stays inside the same tenant</td><td>Copy stored in a location you choose</td></tr>
+<tr><td><strong>Recovery flexibility</strong></td><td>Item-level recovery within time limits</td><td>Varies by product, data type and export format</td></tr>
+<tr><td><strong>Administrative control</strong></td><td>Governed by Microsoft policy settings</td><td>You control schedules, scope and storage</td></tr>
+<tr><td><strong>Business continuity</strong></td><td>Helps with short-term, recent mistakes</td><td>Supports longer-term and offboarding recovery</td></tr>
 </tbody>
 </table>
 </div>
-<p>Third-party software does not automatically deliver complete protection. A tool only protects what it supports and what you configured it to capture.</p>
+<p>Third-party software only protects what it supports and what you configure it to capture.</p>
 
-<h2>How to Choose Office 365 Backup Software</h2>
-<p>The best choice covers the workloads you actually use and is something your team will operate consistently. Compare:</p>
-<ul>
-<li><strong>Supported workloads</strong> and how deeply each is covered</li>
-<li><strong>Selective and bulk backup</strong></li>
-<li><strong>Scheduling</strong>, both immediate and recurring</li>
-<li><strong>Storage options</strong> and how output is organised</li>
-<li><strong>Incremental backup</strong>, where supported</li>
-<li><strong>Export formats</strong> such as PST, EML, MSG and PDF</li>
-<li><strong>Reporting</strong> on progress, failures and skipped items</li>
-<li><strong>Authentication and security</strong> in transit and at rest</li>
-<li><strong>Recovery</strong>: what you can restore, to where, and how</li>
-</ul>
-<p>Small businesses should weigh simplicity as much as features. Without a dedicated backup administrator, readable job logs, straightforward scheduling, sensible defaults and modest hardware needs matter.</p>
-
-<h2>Where Shefware Fits</h2>
-<p>Shefware offers separate tools for separate jobs (see the <a href="https://www.shefware.com/products">full product list</a>): Office 365 Backup for mailbox and supported Microsoft 365 data, SharePoint Backup for sites and libraries, Microsoft Teams Backup for chats and channels, and Email Migrator.</p>
-<p>Backup and migration are different activities. A backup creates a protective copy you keep; migration moves data to a new destination. The <a href="https://www.shefware.com/products/email-migrator">Email Migrator</a> moves PST, OST, EML and MSG data into Office 365 and, according to its documentation, is not designed as a backup solution. Use it when changing platforms or importing archives.</p>
-
-<h2>Building a Reliable Recovery Plan</h2>
-<ul>
-<li><strong>Define priorities:</strong> which mailboxes, sites and Teams data return first.</li>
-<li><strong>Assign responsibilities:</strong> who runs jobs, reviews reports and performs restores, with a backup person for each.</li>
-<li><strong>Review reports:</strong> check completed, skipped and failed items, not just the green status.</li>
-<li><strong>Test restores</strong> of real items on a schedule.</li>
-<li><strong>Document the steps</strong> so someone who did not set up the system can follow them.</li>
-<li><strong>Review coverage</strong> when hires, departures, sites or teams change.</li>
-</ul>
-<p>Example: a legal team asks for an email thread from fourteen months ago. With a documented process, the administrator knows which backup holds the mailbox, which date range to search and how to open the PST. Without it, the request becomes an afternoon of guesswork.</p>
+<h2>Where Shefware Office 365 Backup Fits</h2>
+<p>Once your requirements are clear, a tool can be judged against them. <a href="https://www.shefware.com/products/office-365-backup">Shefware Office 365 Backup</a> is described as backing up Microsoft 365 mailbox data, including emails, contacts, calendars and supported mailbox information, with OneDrive and SharePoint backup capabilities. It supports selective mailbox, user, folder and date-range selection, bulk backup and scheduling, and exports to PST, EML, MSG, PDF and CSV while preserving folder hierarchy and metadata.</p>
+<p>In practice, that means backing up a departing department in one bulk job, or opening a PST in Outlook to retrieve one message. If you also use other mail platforms, a <a href="https://www.shefware.com/products/webmail-backup">webmail backup solution</a> can cover that side.</p>
 
 <h2>Frequently Asked Questions</h2>
-<div class="faq"><h3>Does Microsoft 365 include built-in backup?</h3><p>Not in the sense most people mean. Recycle bins, recoverable items, retention policies and holds protect against many accidents within set time limits, but they are not an independent copy stored outside your tenant. Microsoft also offers a separate backup capability, so check its current documentation for coverage and cost.</p></div>
-<div class="faq"><h3>How do I back up Exchange Online, SharePoint Online and OneDrive?</h3><p>Identify which data lives in each workload, then use software that supports it. Confirm supported data types, trial on a few accounts, and send output to storage separate from your tenant.</p></div>
-<div class="faq"><h3>Can I restore a single deleted email or file?</h3><p>Often yes, depending on the tool, data type and backup format. Check Recoverable Items or the recycle bin first for recent deletions; for older items, a PST backup lets you open the file and retrieve a specific message. Test the scenario before you need it.</p></div>
-<div class="faq"><h3>How often should I schedule Microsoft 365 backups?</h3><p>There is no universal answer. Base it on how much recent work you could afford to lose, how fast the data changes and how long a job takes, then adjust after watching job times and failures.</p></div>
-<div class="faq"><h3>What compliance considerations affect Microsoft 365 backups?</h3><p>They vary by industry, location and contract: retention periods, legal holds, privacy rules, access controls and backup lifetime. Backups contain personal data, so restrict access and secure the storage. They do not replace purpose-built compliance or eDiscovery features. Speak with legal counsel or your compliance officer before settling on retention periods.</p></div>
+<div class="faq"><h3>Does Microsoft 365 include built-in backup and how long does it retain data?</h3><p>Microsoft 365 includes recycle bins, Recoverable Items, versioning and retention policies, but these are time-limited recovery tools rather than an independent copy. Deleted mailbox items are typically held for 14 days by default (extendable to 30), and SharePoint and OneDrive recycle bins generally keep deleted files for about 93 days. Retention varies by configuration and licence.</p></div>
+<div class="faq"><h3>How do I restore deleted emails or files in Microsoft 365?</h3><p>For recent deletions, check Deleted Items and Recoverable Items in Outlook, or the recycle bin in SharePoint and OneDrive. Once those windows close, restoring depends on having an independent backup, such as a PST export you can open in Outlook.</p></div>
+<div class="faq"><h3>Can I schedule automated backups for SharePoint Online and OneDrive for Business?</h3><p>Yes, if the backup software supports scheduling for those workloads. Confirm supported data types and trial a few accounts first.</p></div>
+<div class="faq"><h3>What are the licensing and cost options for Microsoft 365 backup software?</h3><p>Pricing and licensing vary by vendor and product, often based on users, mailboxes or edition. Compare current terms on each vendor's pricing page and use a trial before buying.</p></div>
+<div class="faq"><h3>Is it possible to back up Microsoft Teams chats and channels?</h3><p>Yes, with a tool that supports Teams. Because Teams content spans Exchange, SharePoint and OneDrive, confirm what each product covers and test a restore of a chat and a channel file.</p></div>
 
 <h2>Final Thoughts</h2>
-<p>A reliable Microsoft 365 backup strategy comes down to a few habits: cover the workloads that matter, match schedules to how your business works, keep independent copies in storage you control, watch the reports, and test restores before an emergency forces the issue. Native retention helps, but it is only one layer. If you are evaluating tools, you can try the <a href="https://www.shefware.com/products/office-365-backup">Office 365 backup tool</a> on a few mailboxes and see whether it fits your team.</p>
+<p>A dependable Microsoft 365 backup software strategy comes down to a few habits: protect the workloads that matter, match schedules to how your business works, keep independent copies, watch the reports and test restores before an emergency forces the issue. If you are evaluating tools, try the <a href="https://www.shefware.com/products/office-365-backup">Shefware Office 365 Backup</a> tool on a few mailboxes and see whether it fits your team.</p>
 
 <div class="contact-card">
 <h3>📍 Contact Shefware</h3>
